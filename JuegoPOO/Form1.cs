@@ -1,6 +1,3 @@
-using System.Configuration;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
-
 namespace JuegoPOO
 {
     public partial class Form1 : Form
@@ -20,11 +17,6 @@ namespace JuegoPOO
             InitializeComponent();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
-        }
-
         private void lblJugador_Click(object sender, EventArgs e)
         {
         }
@@ -37,26 +29,17 @@ namespace JuegoPOO
                 case "Guerrero":
                     ReiniciarJuego();
                     jugador = new Guerrero();
-                    if (rutaImagenGuerrero != null)
-                        CargarImagenJugador("idle");
-                    else
-                        CargarImagenJugador("idle");
+                    CargarImagenJugador("idle");
                     break;
                 case "Mago":
                     ReiniciarJuego();
                     jugador = new Mago();
-                        if (rutaImagenMago != null)
-                            CargarImagenJugador("idle");
-                        else
-                            CargarImagenJugador("idle");
+                    CargarImagenJugador("idle");
                     break;
                 case "Arquero":
                     ReiniciarJuego();
                     jugador = new Arquero();
-                    if (rutaImagenArquero != null)
-                        CargarImagenJugador("idle");
-                    else
-                        CargarImagenJugador("idle");
+                    CargarImagenJugador("idle");
                     break;
                 default:
                     MessageBox.Show("Selecciona un personaje");
@@ -68,7 +51,6 @@ namespace JuegoPOO
                 pbVidaJugador.Maximum = jugador.Vida;
                 pbVidaJugador.Value = jugador.Vida;
                 vidaTotalJugador = jugador.Vida;
-                pbxJugador.Image = Image.FromFile($"{jugador.Nombre}/idle.gif");
                 ttInfoPersonaje.SetToolTip(pbxJugador,
                  $"Nombre: {jugador.Nombre}\nVida: {jugador.Vida}\nAtaque: {jugador.Ataque}");
 
@@ -92,7 +74,7 @@ namespace JuegoPOO
             pbVidaEnemigo.Maximum = enemigo.Vida;
             pbVidaEnemigo.Value = enemigo.Vida;
             vidaTotalEnemigo = enemigo.Vida;
-            pbxEnemigo.Image = Image.FromFile($"{enemigo.Nombre}/idle.gif");
+            pbxEnemigo.Image = Image.FromFile($"Resources/{enemigo.Nombre}/idle.gif");
         }
 
         private async void btnAtacar_Click(object sender, EventArgs e)
@@ -101,7 +83,7 @@ namespace JuegoPOO
             enemigo.Vida -= daño;
             txtLog.AppendText($"Jugador hizo {daño} de daño\r\n");
             ActualizaBarrasDeVida();
-            if (pbxJugador.ImageLocation == $"{jugador.Nombre}/idle.gif" && File.Exists($"{jugador.Nombre}/ataque.gif"))
+            if (pbxJugador.ImageLocation == $"Resources/{jugador.Nombre}/idle.gif" && File.Exists($"Resources/{jugador.Nombre}/ataque.gif"))
             {
                 CargarImagenJugador("ataque");
             }
@@ -111,7 +93,7 @@ namespace JuegoPOO
             await Task.Delay(1000);
             CargarImagenJugador("idle");
 
-            ContraatacarEnemigo();
+            await ContraatacarEnemigo();
 
             btnAtacar.Enabled = true;
             btnEspecial.Enabled = true;
@@ -125,7 +107,7 @@ namespace JuegoPOO
             enemigo.Vida -= daño;
             txtLog.AppendText($"Jugador hizo {daño} de daño\r\n");
             ActualizaBarrasDeVida();
-            if (pbxJugador.ImageLocation == $"{jugador.Nombre}/idle.gif" && File.Exists($"{jugador.Nombre}/ataque.gif"))
+            if (pbxJugador.ImageLocation == $"Resources/{jugador.Nombre}/idle.gif" && File.Exists($"Resources/{jugador.Nombre}/ataque.gif"))
             {
                 CargarImagenJugador("ataque");
             }
@@ -135,7 +117,7 @@ namespace JuegoPOO
             await Task.Delay(1000);
             CargarImagenJugador("idle");
 
-            ContraatacarEnemigo();
+            await ContraatacarEnemigo();
 
 
             btnAtacar.Enabled = true;
@@ -207,7 +189,7 @@ namespace JuegoPOO
             jugador.Vida += curacion;
             jugador.Vida = Math.Min(jugador.Vida, vidaTotalJugador);
             ActualizaBarrasDeVida();
-            if (File.Exists($"{jugador.Nombre}/curar.gif"))
+            if (File.Exists($"Resources/{jugador.Nombre}/curar.gif"))
             {
                 CargarImagenJugador("curar");
             }
@@ -221,7 +203,7 @@ namespace JuegoPOO
             btnEspecial.Enabled = true;
         }
 
-        public async void ContraatacarEnemigo()
+        public async Task ContraatacarEnemigo()
         {
             if (enemigo.Vida <= 0)
                 return;
@@ -238,13 +220,13 @@ namespace JuegoPOO
             txtLog.AppendText($"{enemigo.Nombre} hizo {contra} de daño\r\n");
             ActualizaBarrasDeVida();
 
-            if (File.Exists($"{enemigo.Nombre}/ataque.gif"))
+            if (File.Exists($"Resources/{enemigo.Nombre}/ataque.gif"))
             {
-                pbxEnemigo.Image = Image.FromFile($"{enemigo.Nombre}/ataque.gif");
+                pbxEnemigo.Image = Image.FromFile($"Resources/{enemigo.Nombre}/ataque.gif");
             }
 
             await Task.Delay(1000);
-            pbxEnemigo.Image = Image.FromFile($"{enemigo.Nombre}/idle.gif");
+            pbxEnemigo.Image = Image.FromFile($"Resources/{enemigo.Nombre}/idle.gif");
         }
 
         private void cmbPersonaje_SelectedIndexChanged(object sender, EventArgs e)
@@ -269,7 +251,7 @@ namespace JuegoPOO
             if (skin != null)
                 pbxJugador.ImageLocation = skin;
             else
-                pbxJugador.ImageLocation = $"{jugador.Nombre}/{estado}.gif";
+                pbxJugador.ImageLocation = $"Resources/{jugador.Nombre}/{estado}.gif";
         }
         private void btnSubirImagen_Click(object sender, EventArgs e)
         {

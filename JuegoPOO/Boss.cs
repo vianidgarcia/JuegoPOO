@@ -8,12 +8,12 @@ namespace JuegoPOO
 {
     public class Boss : Personaje
     {
-        public Boss() : base("Boss", 150, 20)
+        public Boss() : base("Boss", 150, 30)
         {
         }
         public override int Atacar()
         {
-            return Ataque + 10;
+            return Ataque;
         }
         public override int Curar()
         {

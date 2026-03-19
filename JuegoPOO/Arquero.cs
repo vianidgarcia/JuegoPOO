@@ -8,13 +8,13 @@ namespace JuegoPOO
 {
     public class Arquero : Personaje
     {
-    public Arquero() : base("Arquero",100,18)
+    public Arquero() : base("Arquero",100,19)
         {
         }
 
         public override int Atacar()
         {
-            return Ataque + 5;
+            return Ataque;
         }
 
             public override int Curar()
